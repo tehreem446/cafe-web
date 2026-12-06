@@ -20,3 +20,7 @@ A cafe ordering website built with Python and Flask.
 - Sessions for the cart
 - Password hashing and login protection
 - Saving data to a JSON file
+
+##  Website Links 
+- tehreem0744.pythonanywhere.com/admin
+- tehreem0744.pythonanywhere.com
