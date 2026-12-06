@@ -4,7 +4,7 @@ from datetime import datetime
 from flask import Flask, render_template, redirect, url_for, session, request
 from werkzeug.security import generate_password_hash, check_password_hash
 app = Flask(__name__)
-app.secret_key = "change-this-later"
+app.secret_key = os.environ.get("SECRET_KEY", "dev-only-key")
 
 MENU = {
     "Coffee": [
@@ -109,7 +109,7 @@ def checkout():
         session["cart"] = {}
         return render_template("thanks.html", order=order)
     return render_template("checkout.html", total=total, error=None)
-ADMIN_HASH = generate_password_hash("cafe123")
+ADMIN_HASH = generate_password_hash(os.environ.get("ADMIN_PASSWORD", "cafe123"))
 
 @app.route("/admin/login", methods=["GET", "POST"])
 def admin_login():
@@ -133,4 +133,5 @@ def admin():
 def admin_logout():
     session.pop("admin", None)
     return redirect(url_for("home"))
-app.run(debug=True)
+if __name__ == "__main__":
+    app.run(debug=True)
