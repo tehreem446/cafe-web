@@ -1,0 +1,23 @@
+body{margin:0;font-family:Arial,sans-serif;background:#1b1410;color:#f3e9df}
+header{text-align:center;padding:48px 16px;background:#2a1f18}
+header h1{margin:0;font-size:2.5rem;color:#e0a458}
+main{max-width:900px;margin:0 auto;padding:24px 16px}
+h2{color:#e0a458;border-bottom:1px solid #4a382b;padding-bottom:8px;margin-top:40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:#2a1f18;padding:20px;border-radius:10px}
+.card h3{margin:0 0 8px}
+.card p{margin:0 0 12px;color:#c9b8a8}
+.price{font-weight:bold;color:#e0a458}
+.count{color:#e0a458;font-weight:bold}
+.btn{display:inline-block;margin-left:12px;padding:6px 14px;background:#e0a458;color:#1b1410;text-decoration:none;border-radius:6px;font-weight:bold}
+.btn:hover{background:#f1bd7a}
+table{width:100%;border-collapse:collapse;margin-bottom:20px}
+th,td{padding:12px;text-align:left;border-bottom:1px solid #4a382b}
+th{color:#e0a458}
+.total{font-size:1.5rem;font-weight:bold;color:#e0a458}
+.link,.count a{color:#e0a458}
+form{max-width:420px}
+label{display:block;margin:16px 0 6px;color:#c9b8a8}
+input{width:100%;padding:10px;border-radius:6px;border:1px solid #4a382b;background:#2a1f18;color:#f3e9df;font-size:1rem}
+button.btn{margin:20px 0 0;border:0;cursor:pointer;font-size:1rem}
+.error{color:#ff8a6b;font-weight:bold}

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cafe Menu</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>My Cafe</h1>
+    <p>Fresh coffee, good food</p>
+            <p class="count"><a href="{{ url_for('cart_page') }}">Cart: {{ cart_count }} items</a></p>
+  <main>
+    {% for category, items in menu.items() %}
+      <h2>{{ category }}</h2>
+      <div class="grid">
+        {% for item in items %}
+          <div class="card">
+            <h3>{{ item.name }}</h3>
+            <p>{{ item.desc }}</p>
+            <span class="price">{{ item.price }} PKR</span>
+                        <a class="btn" href="{{ url_for('add', name=item.name) }}">Add to cart</a>
+          </div>
+        {% endfor %}
+      </div>
+    {% endfor %}
+  </main>
+</body>
+</html>

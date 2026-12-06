@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>Orders</h1>
+    <p><a class="link" href="{{ url_for('admin_logout') }}">Log out</a></p>
+  </header>
+  <main>
+    <p class="total">{{ count }} orders, {{ revenue }} PKR</p>
+    {% if orders %}
+    <table>
+      <tr><th>#</th><th>Time</th><th>Customer</th><th>Phone</th><th>Items</th><th>Total</th></tr>
+      {% for o in orders %}
+      <tr>
+        <td>{{ o.id }}</td>
+        <td>{{ o.time }}</td>
+        <td>{{ o.customer }}</td>
+        <td>{{ o.phone }}</td>
+        <td>{% for i in o["items"] %}{{ i.qty }} x {{ i.name }}{% if not loop.last %}, {% endif %}{% endfor %}</td>
+        <td>{{ o.total }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% else %}
+      <p>No orders yet.</p>
+    {% endif %}
+  </main>
+</body>
+</html>
